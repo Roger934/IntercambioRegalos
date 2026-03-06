@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Intercambio de Regalos</title>
+
+    <!-- BOOTSTRAP -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+
+  <body>
+    <!-- ============================ -->
+    <!-- VISTA PORTADA -->
+    <!-- ============================ -->
+
+    <div id="vistaPortada" class="vista text-center">
+      <div class="card p-5">
+        <img
+          src="img/R.png"
+          alt="Logo intercambio"
+          style="width: 150px; margin: auto"
+        />
+
+        <h1 class="mt-4">Sistema de Intercambio de Regalos</h1>
+
+        <p class="text-muted">Organiza tu intercambio fácilmente</p>
+
+        <button
+          class="btn btn-primary btn-lg mt-3"
+          onclick="mostrarVista('vistaEvento')"
+        >
+          Comenzar
+        </button>
+      </div>
+    </div>
+
+    <div class="container mt-5">
+      <!-- ============================ -->
+      <!-- VISTA EVENTO -->
+      <!-- ============================ -->
+
+      <div id="vistaEvento" class="vista">
+        <div class="card mb-4">
+          <div class="card-body">
+            <h3>Tipo de evento</h3>
+
+            <select
+              id="evento"
+              class="form-select"
+              onchange="verificarEvento()"
+            >
+              <option value="">Seleccione un evento</option>
+              <option value="Navidad">Navidad</option>
+              <option value="San Valentin">San Valentín</option>
+              <option value="Cumpleaños">Cumpleaños</option>
+              <option value="Oficina">Intercambio de oficina</option>
+              <option value="Otro">Otro</option>
+            </select>
+
+            <input
+              type="text"
+              id="eventoPersonalizado"
+              class="form-control mt-3"
+              placeholder="Escribe el nombre del evento"
+              style="display: none"
+            />
+
+            <button
+              class="btn btn-primary mt-3"
+              onclick="mostrarVista('vistaOrganizador')"
+            >
+              Siguiente
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================ -->
+      <!-- VISTA ORGANIZADOR -->
+      <!-- ============================ -->
+
+      <div id="vistaOrganizador" class="vista">
+        <div class="card mb-4">
+          <div class="card-body">
+            <h3>Organizador</h3>
+
+            <label class="form-label">Nombre del organizador</label>
+
+            <input type="text" id="organizador" class="form-control" />
+
+            <div class="form-check mt-2">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="participaOrganizador"
+              />
+
+              <label class="form-check-label"> El organizador participa </label>
+            </div>
+
+            <button
+              class="btn btn-primary mt-3"
+              onclick="mostrarVista('vistaParticipantes')"
+            >
+              Siguiente
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================ -->
+      <!-- VISTA PARTICIPANTES -->
+      <!-- ============================ -->
+
+      <div id="vistaParticipantes" class="vista">
+        <div class="card mb-4">
+          <div class="card-body">
+            <h3>Participantes</h3>
+
+            <div class="input-group mb-3">
+              <input
+                type="text"
+                id="nuevoParticipante"
+                class="form-control"
+                placeholder="Nombre"
+              />
+
+              <button class="btn btn-primary" onclick="agregarParticipante()">
+                Agregar
+              </button>
+            </div>
+
+            <ul id="listaParticipantes" class="list-group"></ul>
+
+            <button
+              class="btn btn-primary mt-3"
+              onclick="
+                mostrarVista('vistaExclusiones');
+                mostrarParticipantesDrag();
+              "
+            >
+              Siguiente
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================ -->
+      <!-- VISTA EXCLUSIONES -->
+      <!-- ============================ -->
+
+      <div id="vistaExclusiones" class="vista">
+        <div class="card mb-4">
+          <div class="card-body">
+            <h3>¿Hay exclusiones?</h3>
+
+            <p>¿Alguna persona no puede regalarle a otra?</p>
+
+            <div class="d-flex gap-3 mt-3">
+              <button
+                class="btn btn-danger"
+                onclick="mostrarConfigExclusiones()"
+              >
+                Sí, agregar exclusiones
+              </button>
+
+              <button
+                class="btn btn-secondary"
+                onclick="mostrarVista('vistaFecha')"
+              >
+                No hay exclusiones
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="configExclusiones" style="display: none">
+          <div class="card mb-4">
+            <div class="card-body">
+              <h3>Crear exclusiones</h3>
+
+              <p>Arrastra participantes a las cajas</p>
+
+              <label class="fw-bold">Participantes</label>
+
+              <div
+                id="contenedorParticipantes"
+                class="border p-3 mb-4 d-flex flex-wrap gap-2"
+              ></div>
+
+              <label class="fw-bold">
+                Esta persona no puede dar regalos a
+              </label>
+
+              <div class="d-flex gap-3 mt-2">
+                <div
+                  id="dropPersona1"
+                  class="dropbox border p-3 text-center bg-light"
+                >
+                  Persona 1
+                </div>
+
+                <div
+                  id="dropPersona2"
+                  class="dropbox border p-3 text-center bg-light"
+                >
+                  Persona 2
+                </div>
+              </div>
+
+              <button
+                class="btn btn-danger mt-3"
+                onclick="agregarExclusionDrag()"
+              >
+                Agregar exclusión
+              </button>
+
+              <ul id="listaExclusiones" class="list-group mt-3"></ul>
+            </div>
+          </div>
+
+          <button
+            class="btn btn-primary mt-3"
+            onclick="mostrarVista('vistaFecha')"
+          >
+            Continuar
+          </button>
+        </div>
+
+        <button
+          class="btn btn-primary mt-3"
+          onclick="mostrarVista('vistaFecha')"
+        >
+          Siguiente
+        </button>
+      </div>
+
+      <!-- ============================ -->
+      <!-- VISTA FECHA -->
+      <!-- ============================ -->
+
+      <div id="vistaFecha" class="vista">
+        <div class="card mb-4">
+          <div class="card-body">
+            <h3>Fecha del evento</h3>
+
+            <input type="date" id="fecha" class="form-control" />
+
+            <button
+              class="btn btn-primary mt-3"
+              onclick="mostrarVista('vistaPresupuesto')"
+            >
+              Siguiente
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================ -->
+      <!-- VISTA PRESUPUESTO -->
+      <!-- ============================ -->
+
+      <div id="vistaPresupuesto" class="vista">
+        <div class="card mb-4">
+          <div class="card-body">
+            <h3>Presupuesto</h3>
+
+            <input
+              type="number"
+              id="presupuesto"
+              class="form-control"
+              placeholder="Ejemplo: 200"
+            />
+
+            <button class="btn btn-success mt-3" onclick="guardarDatos()">
+              Guardar datos
+            </button>
+
+            <button
+              class="btn btn-primary mt-3"
+              onclick="mostrarVista('vistaResultados')"
+            >
+              Continuar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================ -->
+      <!-- VISTA RESULTADOS -->
+      <!-- ============================ -->
+
+      <div id="vistaResultados" class="vista">
+        <div class="text-center">
+          <button class="btn btn-info" onclick="mostrarDatos()">
+            Mostrar datos guardados
+          </button>
+
+          <button class="btn btn-warning" onclick="realizarSorteo()">
+            Realizar sorteo
+          </button>
+        </div>
+
+        <div class="mt-4">
+          <h3>Resultado del sorteo</h3>
+
+          <div id="resultadoSorteo"></div>
+        </div>
+
+        <div class="mt-4">
+          <h3>Datos del evento</h3>
+
+          <div id="resultado"></div>
+        </div>
+      </div>
+    </div>
+
+    <script defer src="js/app.js"></script>
+  </body>
+</html>
