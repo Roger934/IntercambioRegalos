@@ -1,26 +1,43 @@
+:root {
+  --primary-purple: #6f42c1;
+  --light-purple: #e2d9f3;
+  --dark-purple: #59359a;
+  --bg-purple: #f8f6fb;
+}
+
+body {
+  background-color: var(--bg-purple);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
 .vista {
   display: none;
 }
 
-.dropbox {
-  width: 200px;
-  height: 70px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 8px;
+/* Estilo general de las tarjetas */
+.card {
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 8px 24px rgba(111, 66, 193, 0.12);
+  background-color: #ffffff;
 }
 
-.participanteDrag {
-  padding: 8px 12px;
-  background: #0d6efd;
-  color: white;
-  border-radius: 6px;
-  cursor: grab;
+/* Sobrescribiendo el botón primario de Bootstrap al tono morado */
+.btn-primary {
+  background-color: var(--primary-purple);
+  border-color: var(--primary-purple);
 }
 
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--dark-purple);
+  border-color: var(--dark-purple);
+  box-shadow: 0 4px 8px rgba(111, 66, 193, 0.3);
+}
+
+/* Vistas */
 #vistaPortada {
-  min-height: 70vh;
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -29,6 +46,74 @@
 #vistaPortada .card {
   max-width: 500px;
   margin: auto;
-  border: none;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* ===============================
+   ESTILOS DRAG AND DROP
+   =============================== */
+.participanteDrag {
+  padding: 8px 16px;
+  background: var(--primary-purple);
+  color: white;
+  border-radius: 20px; /* Forma de píldora */
+  cursor: grab;
+  font-weight: 500;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition:
+    transform 0.2s,
+    background-color 0.2s;
+  user-select: none;
+}
+
+.participanteDrag:hover {
+  transform: translateY(-2px);
+  background: var(--dark-purple);
+}
+
+.participanteDrag:active {
+  cursor: grabbing;
+}
+
+.zonas-drop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.dropbox {
+  width: 160px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--primary-purple);
+  border-radius: 12px;
+  background-color: var(--light-purple);
+  color: var(--dark-purple);
+  font-weight: bold;
+  text-align: center;
+  padding: 10px;
+  transition: all 0.3s ease;
+}
+
+/* Clase que se añade con JS cuando el elemento está encima */
+.dropbox.dragover {
+  background-color: #d1c4e9;
+  border-style: solid;
+  transform: scale(1.05);
+  box-shadow: 0 0 10px rgba(111, 66, 193, 0.4);
+}
+
+/* Estilo para las listas */
+.list-group-item {
+  border-radius: 8px !important;
+  margin-bottom: 5px;
+  border: 1px solid var(--light-purple);
+}
+
+.bg-morado {
+  background-color: var(--primary-purple) !important;
+  color: white;
 }

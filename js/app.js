@@ -75,23 +75,21 @@ function mostrarParticipantes() {
 }
 
 // GUARDAR DATOS EN LOCALSTORAGE
+// GUARDAR DATOS EN LOCALSTORAGE
 function guardarDatos() {
-  let organizador = document.getElementById("organizador").value;
-
+  let organizador = document.getElementById("organizador").value.trim();
   let participa = document.getElementById("participaOrganizador").checked;
-
   let evento = document.getElementById("evento").value;
-
   let fecha = document.getElementById("fecha").value;
-
   let presupuesto = document.getElementById("presupuesto").value;
 
+  // CORRECCIÓN: Si eligió "Otro", guardamos el texto que escribió
+  if (evento === "Otro") {
+    evento = document.getElementById("eventoPersonalizado").value.trim();
+  }
+
   // Si el organizador participa se agrega a la lista
-  if (
-    participa &&
-    organizador.trim() !== "" &&
-    !participantes.includes(organizador)
-  ) {
+  if (participa && organizador !== "" && !participantes.includes(organizador)) {
     participantes.push(organizador);
   }
 
@@ -102,64 +100,90 @@ function guardarDatos() {
     fecha,
     presupuesto,
     participantes,
-    exclusiones,
+    exclusiones, // Guardamos las exclusiones
   };
 
   localStorage.setItem("eventoIntercambio", JSON.stringify(datos));
-
-  alert("Datos guardados");
+  console.log("Datos guardados en LocalStorage correctamente.");
 }
 
+// MOSTRAR DATOS DESDE LOCALSTORAGE
 // MOSTRAR DATOS DESDE LOCALSTORAGE
 function mostrarDatos() {
   let datos = JSON.parse(localStorage.getItem("eventoIntercambio"));
 
   if (!datos) {
+    alert("No hay datos guardados aún.");
     return;
   }
 
   let resultado = document.getElementById("resultado");
 
+  // CORRECCIÓN: Preparamos la lista de exclusiones para imprimirla
+  let htmlExclusiones =
+    datos.exclusiones.length > 0
+      ? datos.exclusiones
+          .map((e) => `<li>${e.de} <b>no le regala a</b> ${e.a}</li>`)
+          .join("")
+      : "<li>No hay exclusiones configuradas</li>";
+
+  // Usamos clases de Bootstrap para que se vea más profesional
   resultado.innerHTML = `
+    <div class="card p-4 shadow-sm text-start h-100" style="border-radius: 15px; border-left: 5px solid var(--primary-purple);">
+      <h4 style="color: var(--primary-purple);">Resumen del Evento guardado</h4>
+      <hr>
+      <p><b>Organizador:</b> ${datos.organizador}</p>
+      <p><b>Evento:</b> ${datos.evento}</p>
+      <p><b>Fecha:</b> ${datos.fecha}</p>
+      <p><b>Presupuesto:</b> $${datos.presupuesto}</p>
+      
+      <p class="mt-3 mb-1 text-secondary"><b>Participantes:</b></p>
+      <ul class="list-group mb-3">
+        ${datos.participantes.map((p) => `<li class="list-group-item border-0 py-1"><i class="bi bi-person-fill text-secondary me-2"></i>${p}</li>`).join("")}
+      </ul>
 
-<p><b>Organizador:</b> ${datos.organizador}</p>
-
-<p><b>Evento:</b> ${datos.evento}</p>
-
-<p><b>Fecha:</b> ${datos.fecha}</p>
-
-<p><b>Presupuesto:</b> $${datos.presupuesto}</p>
-
-<p><b>Participantes:</b></p>
-
-<ul>
-${datos.participantes.map((p) => `<li>${p}</li>`).join("")}
-</ul>
-
-`;
+      <p class="mb-1 text-secondary"><b>Exclusiones:</b></p>
+      <ul class="list-group">
+        ${htmlExclusiones}
+      </ul>
+    </div>
+  `;
 }
 
 function configurarDrops() {
   let drop1 = document.getElementById("dropPersona1");
   let drop2 = document.getElementById("dropPersona2");
 
-  drop1.addEventListener("dragover", (e) => e.preventDefault());
-  drop2.addEventListener("dragover", (e) => e.preventDefault());
+  let drops = [drop1, drop2];
 
-  drop1.addEventListener("drop", (e) => {
-    e.preventDefault();
+  drops.forEach((drop) => {
+    // Cuando el elemento pasa por encima
+    drop.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      drop.classList.add("dragover"); // Añade el efecto visual
+    });
 
-    persona1 = e.dataTransfer.getData("participante");
+    // Cuando el elemento sale de la caja sin soltarse
+    drop.addEventListener("dragleave", () => {
+      drop.classList.remove("dragover"); // Quita el efecto visual
+    });
 
-    drop1.innerHTML = persona1;
-  });
+    // Cuando sueltas el elemento
+    drop.addEventListener("drop", (e) => {
+      e.preventDefault();
+      drop.classList.remove("dragover"); // Quita el efecto visual
 
-  drop2.addEventListener("drop", (e) => {
-    e.preventDefault();
+      let participanteArrastrado = e.dataTransfer.getData("participante");
 
-    persona2 = e.dataTransfer.getData("participante");
-
-    drop2.innerHTML = persona2;
+      // Asigna a la variable correcta dependiendo de qué caja es
+      if (drop.id === "dropPersona1") {
+        persona1 = participanteArrastrado;
+        drop.innerHTML = `<span class="badge bg-morado fs-6">${persona1}</span>`;
+      } else {
+        persona2 = participanteArrastrado;
+        drop.innerHTML = `<span class="badge bg-morado fs-6">${persona2}</span>`;
+      }
+    });
   });
 }
 
@@ -226,16 +250,42 @@ function realizarSorteo() {
 
 function mostrarResultadoSorteo(resultado) {
   let contenedor = document.getElementById("resultadoSorteo");
-
   contenedor.innerHTML = "";
 
+  let divRow = document.createElement("div");
+  // Usamos g-2 para que haya un espacio pequeñito entre tarjetas
+  divRow.className = "row g-2 mt-2";
+
   resultado.forEach((r) => {
-    let p = document.createElement("p");
+    let col = document.createElement("div");
+    // EL TRUCO: col-12 hace que cada tarjeta ocupe todo el ancho disponible, apilándolas hacia abajo
+    col.className = "col-12";
 
-    p.textContent = `${r.de} → le regala a → ${r.a}`;
+    // Redujimos los paddings (p-2) y los tamaños de letra (fs-6 en vez de fs-5)
+    col.innerHTML = `
+      <div class="card shadow-sm border-0" style="border-radius: 10px; background-color: var(--bg-purple);">
+        <div class="card-body d-flex align-items-center justify-content-between p-2">
+          
+          <div class="text-center text-truncate" style="width: 40%;">
+            <span class="fw-bold fs-6 text-dark"><i class="bi bi-person text-secondary me-1"></i>${r.de}</span>
+          </div>
+          
+          <div class="text-center d-flex flex-column align-items-center justify-content-center" style="width: 20%; color: var(--primary-purple);">
+            <i class="bi bi-gift-fill fs-5"></i>
+            <i class="bi bi-arrow-right"></i>
+          </div>
+          
+          <div class="text-center text-truncate" style="width: 40%;">
+            <span class="fw-bold fs-6" style="color: var(--primary-purple);"><i class="bi bi-person-heart me-1"></i>${r.a}</span>
+          </div>
 
-    contenedor.appendChild(p);
+        </div>
+      </div>
+    `;
+    divRow.appendChild(col);
   });
+
+  contenedor.appendChild(divRow);
 }
 
 function intentarSorteo() {
@@ -303,3 +353,132 @@ document.addEventListener("DOMContentLoaded", () => {
 
   configurarDrops();
 });
+
+// ===============================
+// VALIDACIONES
+// ===============================
+
+function validarEvento() {
+  let evento = document.getElementById("evento").value;
+  let personalizado = document
+    .getElementById("eventoPersonalizado")
+    .value.trim();
+
+  if (evento === "") {
+    alert("Por favor, selecciona un tipo de evento.");
+    return; // Detiene la ejecución, no pasa a la siguiente vista
+  }
+
+  if (evento === "Otro" && personalizado === "") {
+    alert("Por favor, escribe el nombre del evento personalizado.");
+    return;
+  }
+
+  mostrarVista("vistaOrganizador");
+}
+
+function validarOrganizador() {
+  let organizador = document.getElementById("organizador").value.trim();
+
+  if (organizador === "") {
+    alert("Por favor, ingresa el nombre del organizador.");
+    return;
+  }
+
+  mostrarVista("vistaParticipantes");
+}
+
+function validarParticipantes() {
+  let organizador = document.getElementById("organizador").value.trim();
+  let participa = document.getElementById("participaOrganizador").checked;
+
+  // Calculamos cuántos hay (sumando al organizador si es que participa y aún no está en la lista)
+  let totalParticipantes = participantes.length;
+  if (participa && organizador !== "" && !participantes.includes(organizador)) {
+    totalParticipantes++;
+  }
+
+  // Mínimo 3 personas para un intercambio lógico
+  if (totalParticipantes < 3) {
+    alert(
+      "Se necesitan al menos 3 participantes para realizar un intercambio.",
+    );
+    return;
+  }
+
+  mostrarVista("vistaExclusiones");
+  mostrarParticipantesDrag();
+}
+
+// ===============================
+// REVELAR RESULTADOS FINALES
+// ===============================
+function revelarTodo() {
+  // 1. Ejecutar las acciones de fondo
+  mostrarDatos();
+  realizarSorteo();
+
+  // 2. Mostrar la cuadrícula (grid) con las dos columnas
+  document.getElementById("seccionColumnas").style.display = "flex";
+
+  // 3. Modificar el botón para que el usuario sepa que ya se reveló
+  // y evitar que genere sorteos infinitos por error.
+  let btn = document.getElementById("btnRevelar");
+  btn.disabled = true;
+  btn.innerHTML = '¡Sorteo Revelado! <i class="bi bi-check-circle ms-2"></i>';
+  btn.classList.replace("btn-primary", "btn-success");
+
+  // Opcional: Hacer un scroll suave hacia los resultados
+  document
+    .getElementById("seccionColumnas")
+    .scrollIntoView({ behavior: "smooth" });
+}
+
+function validarFecha() {
+  let fecha = document.getElementById("fecha").value;
+
+  if (fecha === "") {
+    alert("Por favor, selecciona la fecha del evento.");
+    return;
+  }
+
+  mostrarVista("vistaPresupuesto");
+}
+
+function manejarPresupuesto() {
+  let opciones = document.getElementsByName("opcionPresupuesto");
+  let inputPresupuesto = document.getElementById("presupuesto");
+  let valorSeleccionado = "";
+
+  // Buscamos cuál botón presionaron
+  for (let op of opciones) {
+    if (op.checked) {
+      valorSeleccionado = op.value;
+      break;
+    }
+  }
+
+  // Si elige otro, mostramos el input de texto
+  if (valorSeleccionado === "Otro") {
+    inputPresupuesto.style.display = "block";
+    inputPresupuesto.value = ""; // Limpiamos por si había algo antes
+    inputPresupuesto.focus();
+  } else {
+    // Si elige una cantidad fija, ocultamos el input y le asignamos el valor
+    inputPresupuesto.style.display = "none";
+    inputPresupuesto.value = valorSeleccionado;
+  }
+}
+
+function validarPresupuestoYGuardar() {
+  let presupuesto = document.getElementById("presupuesto").value.trim();
+
+  if (presupuesto === "" || isNaN(presupuesto) || Number(presupuesto) <= 0) {
+    alert("Por favor, ingresa un presupuesto válido (mayor a 0).");
+    return;
+  }
+
+  // Si todo está bien, guardamos los datos y pasamos a los resultados
+  guardarDatos();
+  mostrarVista("vistaResultados");
+}
