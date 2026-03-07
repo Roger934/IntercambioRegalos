@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Intercambio de Regalos</title>
+    <title>Intercambio Secreto</title>
 
     <!-- BOOTSTRAP -->
     <link
@@ -32,12 +32,12 @@
     <div id="vistaPortada" class="vista text-center py-5">
       <div class="card p-5">
         <img
-          src="img/R.png"
+          src="img/Regalo2.png"
           alt="Logo intercambio"
           style="width: 150px; margin: auto"
         />
 
-        <h1 class="mt-4">Sistema de Intercambio de Regalos</h1>
+        <h1 class="mt-4">Intercambio Secreto</h1>
 
         <p class="text-muted">Organiza tu intercambio fácilmente</p>
 
@@ -58,16 +58,25 @@
           <!-- ============================ -->
 
           <div id="vistaEvento" class="vista">
-            <div class="card mb-4">
-              <div class="text-center mb-3">
-                <img
-                  src="img/R.png"
-                  alt="Logo intercambio"
-                  style="width: 300px; margin: auto"
-                />
-              </div>
-              <div class="card-body">
-                <h3>Tipo de evento</h3>
+            <div class="card mb-4 shadow-sm" style="border-radius: 15px">
+              <div class="card-body p-4">
+                <div class="text-center mb-3">
+                  <img
+                    src="img/Regalo2.png"
+                    alt="Logo intercambio"
+                    class="img-fluid mb-2"
+                    style="max-width: 100px"
+                  />
+                  <h4
+                    class="fw-bold text-uppercase"
+                    style="color: var(--primary-purple); letter-spacing: 1px"
+                  >
+                    Organiza tu intercambio fácilmente
+                  </h4>
+                </div>
+                <hr class="text-muted mb-4" />
+
+                <h5 class="text-center mb-3 text-secondary">Tipo de evento</h5>
 
                 <select
                   id="evento"
@@ -90,9 +99,14 @@
                   style="display: none"
                 />
 
-                <button class="btn btn-primary mt-3" onclick="validarEvento()">
-                  Siguiente
-                </button>
+                <div class="text-center">
+                  <button
+                    class="btn btn-primary mt-4 rounded-pill px-5"
+                    onclick="validarEvento()"
+                  >
+                    Siguiente
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -103,14 +117,22 @@
 
           <div id="vistaOrganizador" class="vista">
             <div class="card mb-4">
-              <div class="text-center mb-3">
-                <img
-                  src="img/R.png"
-                  alt="Logo intercambio"
-                  style="width: 300px; margin: auto"
-                />
-              </div>
               <div class="card-body">
+                <div class="text-center mb-3">
+                  <img
+                    src="img/Regalo2.png"
+                    alt="Logo intercambio"
+                    class="img-fluid mb-2"
+                    style="max-width: 100px"
+                  />
+                  <h4
+                    class="fw-bold text-uppercase"
+                    style="color: var(--primary-purple); letter-spacing: 1px"
+                  >
+                    Organiza tu intercambio fácilmente
+                  </h4>
+                </div>
+                <hr class="text-muted mb-4" />
                 <h3>Organizador</h3>
 
                 <label class="form-label">Nombre del organizador</label>
@@ -145,14 +167,22 @@
 
           <div id="vistaParticipantes" class="vista">
             <div class="card mb-4">
-              <div class="text-center mb-3">
-                <img
-                  src="img/R.png"
-                  alt="Logo intercambio"
-                  style="width: 300px; margin: auto"
-                />
-              </div>
               <div class="card-body">
+                <div class="text-center mb-3">
+                  <img
+                    src="img/Regalo2.png"
+                    alt="Logo intercambio"
+                    class="img-fluid mb-2"
+                    style="max-width: 100px"
+                  />
+                  <h4
+                    class="fw-bold text-uppercase"
+                    style="color: var(--primary-purple); letter-spacing: 1px"
+                  >
+                    Organiza tu intercambio fácilmente
+                  </h4>
+                </div>
+                <hr class="text-muted mb-4" />
                 <h3>Participantes</h3>
 
                 <div class="input-group mb-3">
@@ -189,14 +219,22 @@
 
           <div id="vistaExclusiones" class="vista">
             <div class="card mb-4">
-              <div class="text-center mb-3">
-                <img
-                  src="img/R.png"
-                  alt="Logo intercambio"
-                  style="width: 300px; margin: auto"
-                />
-              </div>
               <div class="card-body">
+                <div class="text-center mb-3">
+                  <img
+                    src="img/Regalo2.png"
+                    alt="Logo intercambio"
+                    class="img-fluid mb-2"
+                    style="max-width: 100px"
+                  />
+                  <h4
+                    class="fw-bold text-uppercase"
+                    style="color: var(--primary-purple); letter-spacing: 1px"
+                  >
+                    Organiza tu intercambio fácilmente
+                  </h4>
+                </div>
+                <hr class="text-muted mb-4" />
                 <h3>¿Hay exclusiones?</h3>
 
                 <p>¿Alguna persona no puede regalarle a otra?</p>
@@ -221,14 +259,22 @@
 
             <div id="configExclusiones" style="display: none">
               <div class="card mb-4 mt-3">
-                <div class="text-center mb-3">
-                  <img
-                    src="img/R.png"
-                    alt="Logo intercambio"
-                    style="width: 300px; margin: auto"
-                  />
-                </div>
                 <div class="card-body">
+                  <div class="text-center mb-3">
+                    <img
+                      src="img/Regalo2.png"
+                      alt="Logo intercambio"
+                      class="img-fluid mb-2"
+                      style="max-width: 100px"
+                    />
+                    <h4
+                      class="fw-bold text-uppercase"
+                      style="color: var(--primary-purple); letter-spacing: 1px"
+                    >
+                      Organiza tu intercambio fácilmente
+                    </h4>
+                  </div>
+                  <hr class="text-muted mb-4" />
                   <h4
                     class="text-primary"
                     style="color: var(--primary-purple) !important"
@@ -287,14 +333,22 @@
 
           <div id="vistaFecha" class="vista">
             <div class="card mb-4">
-              <div class="text-center mb-3">
-                <img
-                  src="img/R.png"
-                  alt="Logo intercambio"
-                  style="width: 300px; margin: auto"
-                />
-              </div>
               <div class="card-body">
+                <div class="text-center mb-3">
+                  <img
+                    src="img/Regalo2.png"
+                    alt="Logo intercambio"
+                    class="img-fluid mb-2"
+                    style="max-width: 100px"
+                  />
+                  <h4
+                    class="fw-bold text-uppercase"
+                    style="color: var(--primary-purple); letter-spacing: 1px"
+                  >
+                    Organiza tu intercambio fácilmente
+                  </h4>
+                </div>
+                <hr class="text-muted mb-4" />
                 <h3>Fecha del evento</h3>
 
                 <input type="date" id="fecha" class="form-control" />
@@ -311,14 +365,22 @@
           <!-- ============================ -->
           <div id="vistaPresupuesto" class="vista">
             <div class="card mb-4 shadow-sm" style="border-radius: 15px">
-              <div class="text-center mb-3">
-                <img
-                  src="img/R.png"
-                  alt="Logo intercambio"
-                  style="width: 300px; margin: auto"
-                />
-              </div>
               <div class="card-body p-4 text-center">
+                <div class="text-center mb-3">
+                  <img
+                    src="img/Regalo2.png"
+                    alt="Logo intercambio"
+                    class="img-fluid mb-2"
+                    style="max-width: 100px"
+                  />
+                  <h4
+                    class="fw-bold text-uppercase"
+                    style="color: var(--primary-purple); letter-spacing: 1px"
+                  >
+                    Organiza tu intercambio fácilmente
+                  </h4>
+                </div>
+                <hr class="text-muted mb-4" />
                 <h3 style="color: var(--primary-purple)">
                   ¿Cuánto deberían gastar?
                 </h3>
@@ -489,6 +551,7 @@
       </div>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script defer src="js/app.js"></script>
   </body>
 </html>

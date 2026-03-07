@@ -40,7 +40,12 @@ function agregarParticipante() {
 
   // Verificar si ya existe el participante
   if (participantes.includes(nombre)) {
-    alert("Ese participante ya fue agregado");
+    Swal.fire({
+      icon: "error", // Puede ser 'error', 'success', 'warning', 'info'
+      title: "¡Ups!",
+      text: "Ese participante ya fue agregado",
+      confirmButtonColor: "#6f42c1", // Nuestro morado
+    });
     return;
   }
 
@@ -113,7 +118,12 @@ function mostrarDatos() {
   let datos = JSON.parse(localStorage.getItem("eventoIntercambio"));
 
   if (!datos) {
-    alert("No hay datos guardados aún.");
+    Swal.fire({
+      icon: "warning",
+      title: "¡Ups!",
+      text: "No hay datos guardados aún.",
+      confirmButtonColor: "#6f42c1",
+    });
     return;
   }
 
@@ -189,19 +199,34 @@ function configurarDrops() {
 
 function agregarExclusionDrag() {
   if (!persona1 || !persona2) {
-    alert("Debes arrastrar dos participantes");
+    Swal.fire({
+      icon: "error", // Puede ser 'error', 'success', 'warning', 'info'
+      title: "¡Ups!",
+      text: "Debes arrastrar dos participantes",
+      confirmButtonColor: "#6f42c1", // Nuestro morado
+    });
     return;
   }
 
   if (persona1 === persona2) {
-    alert("No puede excluirse a sí mismo");
+    Swal.fire({
+      icon: "error",
+      title: "¡Ups!",
+      text: "No puedes excluirte a ti mismo",
+      confirmButtonColor: "#6f42c1",
+    });
     return;
   }
 
   let existe = exclusiones.find((e) => e.de === persona1 && e.a === persona2);
 
   if (existe) {
-    alert("Esa exclusión ya existe");
+    Swal.fire({
+      icon: "error",
+      title: "¡Ups!",
+      text: "Esa exclusión ya existe",
+      confirmButtonColor: "#6f42c1",
+    });
     return;
   }
 
@@ -241,7 +266,12 @@ function realizarSorteo() {
   }
 
   if (resultado === null) {
-    alert("No se pudo realizar el sorteo por las exclusiones");
+    Swal.fire({
+      icon: "error",
+      title: "¡Ups!",
+      text: "No se pudo realizar el sorteo por las exclusiones",
+      confirmButtonColor: "#6f42c1",
+    });
     return;
   }
 
@@ -365,12 +395,22 @@ function validarEvento() {
     .value.trim();
 
   if (evento === "") {
-    alert("Por favor, selecciona un tipo de evento.");
+    Swal.fire({
+      icon: "warning", // Puede ser 'error', 'success', 'warning', 'info'
+      title: "¡Ups!",
+      text: "Por favor, selecciona un tipo de evento.",
+      confirmButtonColor: "#6f42c1", // Nuestro morado
+    });
     return; // Detiene la ejecución, no pasa a la siguiente vista
   }
 
   if (evento === "Otro" && personalizado === "") {
-    alert("Por favor, escribe el nombre del evento personalizado.");
+    Swal.fire({
+      icon: "warning",
+      title: "¡Ups!",
+      text: "Por favor, escribe el nombre del evento personalizado.",
+      confirmButtonColor: "#6f42c1",
+    });
     return;
   }
 
@@ -381,7 +421,12 @@ function validarOrganizador() {
   let organizador = document.getElementById("organizador").value.trim();
 
   if (organizador === "") {
-    alert("Por favor, ingresa el nombre del organizador.");
+    Swal.fire({
+      icon: "warning",
+      title: "¡Ups!",
+      text: "Por favor, ingresa el nombre del organizador.",
+      confirmButtonColor: "#6f42c1",
+    });
     return;
   }
 
@@ -400,9 +445,12 @@ function validarParticipantes() {
 
   // Mínimo 3 personas para un intercambio lógico
   if (totalParticipantes < 3) {
-    alert(
-      "Se necesitan al menos 3 participantes para realizar un intercambio.",
-    );
+    Swal.fire({
+      icon: "warning",
+      title: "¡Ups!",
+      text: "Se necesitan al menos 3 participantes para realizar un intercambio.",
+      confirmButtonColor: "#6f42c1",
+    });
     return;
   }
 
@@ -438,7 +486,12 @@ function validarFecha() {
   let fecha = document.getElementById("fecha").value;
 
   if (fecha === "") {
-    alert("Por favor, selecciona la fecha del evento.");
+    Swal.fire({
+      icon: "warning",
+      title: "¡Ups!",
+      text: "Por favor, selecciona la fecha del evento.",
+      confirmButtonColor: "#6f42c1",
+    });
     return;
   }
 
@@ -474,7 +527,12 @@ function validarPresupuestoYGuardar() {
   let presupuesto = document.getElementById("presupuesto").value.trim();
 
   if (presupuesto === "" || isNaN(presupuesto) || Number(presupuesto) <= 0) {
-    alert("Por favor, ingresa un presupuesto válido (mayor a 0).");
+    Swal.fire({
+      icon: "warning",
+      title: "¡Ups!",
+      text: "Por favor, ingresa un presupuesto válido (mayor a 0).",
+      confirmButtonColor: "#6f42c1",
+    });
     return;
   }
 
